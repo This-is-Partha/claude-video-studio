@@ -75,6 +75,15 @@ tempo-matched movement (beat detection included).
 3. One final stitched video, landscape + vertical (blurred fill, no crop).
 4. QA failure = fix and re-render, never deliver broken work.
 
+## 🔎 What people use this for
+
+An AI lyric video maker and cartoon animation skill for Claude:
+AI music video generator, animated song video, Bengali / Hindi /
+English lyric videos with subtitles, 2D and 3D cartoon characters,
+emotion-still lofi videos, silhouette folk-song videos, and
+beat-synced scene changes — a Claude skill / agent skill package
+with a tested Python + ffmpeg render toolkit.
+
 ---
 
 *Version 3.1.0 · Built for Claude · Made with ❤️ for folk songs and cartoons*
