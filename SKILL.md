@@ -1,7 +1,7 @@
 ---
 name: premium-video-studio
 description: Creates premium cartoon lyric videos and other videos end-to-end in code (3D clay, flat 2D, puppet, emotion-still, silhouette, watercolor) in Bangla, Hindi, or English, with per-song style, character, and motion, original-song audio, script-matched subtitles, and QA gates. Use when the user uploads this package, gives a song/lyrics/character photo, types run/start, or asks for any video.
-version: 4.1.0
+version: 4.2.0
 ---
 
 # Premium Video Studio
@@ -164,6 +164,7 @@ unclear, then jump to Step 5.
 - `references/guide-for-claude.md` — step-by-step user guidance script for Claude
 - `references/cartoon-lyric-video.md` — owner's lyric-video mode and locked rules
 - `references/character-kit.md` — TV-cartoon quality bar: hands, walk, face, hair, transitions
+- `code/render_fast.py` — frame pipe + parallel scenes + draft/final presets (render this way, never PNG files)
 - `code/lipsync.py` / `code/karaoke.py` / `code/thumbnail.py` / `code/sound_design.py` / `code/presets.py` — lip-sync, karaoke fill, auto thumbnail, ambience SFX, character presets
 - `references/video-editing.md` — editing suite: transcribe, cut, kinetic captions, grades, cutout
 - `code/edit.py` / `code/transcribe.py` / `code/cutout.py` / `code/kinetic.py` — editing toolkit

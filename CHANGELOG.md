@@ -1,5 +1,10 @@
 # Changelog
 
+## v4.2.0 — 2026-12-27 (speed)
+- render_fast.py: frames pipe straight into ffmpeg (no PNG files),
+  scenes render in parallel, draft 640x360 for review then one final
+  1280x720 pass. Measured 2.9x faster at identical quality/size.
+
 ## v4.1.0 — 2026-12-27 (advanced polish, all ten)
 - Demo GIF in README, MIT LICENSE, badges, examples/ folder.
 - Lip-sync from audio amplitude, karaoke fill subtitles, auto

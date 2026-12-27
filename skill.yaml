@@ -1,6 +1,8 @@
-name: "premium_video_studio"
-title: "Premium Video Studio"
-description: "Create premium cartoon lyric videos (2D or 3D TV-cartoon quality), explainer, horror story, and music visual videos in any language with cinematic motion, stable 60/120fps, smart storyboard direction, shipped Python render toolkit, and flexible voiceover audio."
-category: "Work and knowledge"
-version: "4.1.0"
-include_in_prompt: true
+name: premium-video-studio
+version: "4.2.0"
+description: >-
+  Make cartoon lyric videos and edit real footage with Claude. Ask-first
+  intake, 9 styles, puppet rig, lip-sync, karaoke and kinetic captions,
+  beat-synced scenes, subtitles in the song's language, fast pipe
+  rendering, QA gate. Hyper-optimized for Claude only.
+entry: SKILL.md
