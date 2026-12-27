@@ -1,7 +1,7 @@
 ---
 name: premium-video-studio
 description: Creates premium cartoon lyric videos and other videos end-to-end in code (3D clay, flat 2D, puppet, emotion-still, silhouette, watercolor) in Bangla, Hindi, or English, with per-song style, character, and motion, original-song audio, script-matched subtitles, and QA gates. Use when the user uploads this package, gives a song/lyrics/character photo, types run/start, or asks for any video.
-version: 3.1.0
+version: 4.0.0
 ---
 
 # Premium Video Studio
@@ -22,6 +22,14 @@ test frames first, LOOK at them, fix, then full render; checkpoint after
 every scene; QA gate before delivery.
 
 
+
+
+## MAKE + EDIT (v4.0)
+
+One studio, both crafts. Intake first asks: MAKE a cartoon lyric video,
+or EDIT real footage (cut silence/fillers, kinetic captions, color
+grade, speed ramps, punch-ins, background cutout)? Editing route:
+references/video-editing.md. Recipes in recipes/, tests in tests/.
 
 ## HYPER-OPTIMIZED FOR CLAUDE (v3.1)
 
@@ -48,13 +56,13 @@ When this skill/zip is uploaded, pasted, or mentioned, do NOT describe,
 summarize, or list the files. Do NOT say "I found the package". Start
 Step 1 in the SAME reply: greet in the user's language/script, then ask
 only these, numbered, easy style:
-1. What video shall we make? Offer 5-7 ready ideas as numbered points
-   so the user can just pick a number (study, horror story, science
-   fact, motivation, comedy, product, own topic). Never make the user
-   invent everything alone — lay out ideas, let them pick.
+1. Ki video banaba? Sathe 5-7ta ready idea point diye dao jate user
+   just number pick korte pare (study, horror story, science fact,
+   motivation, comedy, product, nijer topic). User-ke sob nije theke
+   bhabte bolba na — idea sajiye dao, user pick korbe.
 2. Language? (Bangla/Banglish/Hindi/English)
-3. Vertical or horizontal? What length?
-4. Voice: AI-generated, an ElevenLabs script, or your own voice?
+3. Vertical naki horizontal? Length koto?
+4. Voice: AI banabe, ElevenLabs script dibo, naki nijer voice diba?
 If user already gave any answer, skip that question. If user typed
 "run"/"start", give 7 ideas immediately. Describing the zip instead of
 starting is a failure.
@@ -156,6 +164,9 @@ unclear, then jump to Step 5.
 - `references/guide-for-claude.md` — step-by-step user guidance script for Claude
 - `references/cartoon-lyric-video.md` — owner's lyric-video mode and locked rules
 - `references/character-kit.md` — TV-cartoon quality bar: hands, walk, face, hair, transitions
+- `references/video-editing.md` — editing suite: transcribe, cut, kinetic captions, grades, cutout
+- `code/edit.py` / `code/transcribe.py` / `code/cutout.py` / `code/kinetic.py` — editing toolkit
+- `recipes/` — end-to-end patterns; `tests/` — smoke tests
 - `references/claude-power.md` — current Claude models' power map + token discipline (read once per project)
 - `references/intake-questions.md` — ASK style/character/motion/format first, never assume
 - `references/style-system.md` — 6 style profiles, character & motion per song, auto-pick guide

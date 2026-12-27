@@ -86,4 +86,4 @@ with a tested Python + ffmpeg render toolkit.
 
 ---
 
-*Version 3.1.0 · Built for Claude · Made with ❤️ for folk songs and cartoons*
+*Version 4.0.0 · Built for Claude · Made with ❤️ for folk songs and cartoons*

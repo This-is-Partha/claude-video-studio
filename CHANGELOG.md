@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.0.0 — 2026-12-27 (making AND editing, one advanced studio)
+- Editing suite added: word-level transcription (faster-whisper when
+  available, honest fallback), silence/filler cutting, kinetic word-pop
+  captions, 6 color-grade presets, speed ramps, punch-in zooms,
+  background cutout (rembg / flood-fill fallback).
+- Intake now routes MAKE (cartoon lyric video) vs EDIT (real footage).
+- recipes/ end-to-end patterns and tests/ smoke tests added.
+- Every new module test-run on synthetic media; punch-in size bug
+  found and fixed during testing.
+
 ## v3.1.0 — 2026-12-26 (hyper-optimized for Claude, researched)
 - Internet research on current Claude models (Opus 5.6 / Sonnet 5.6,
   2026-12-21: 1M context, 128K output, adaptive thinking, effort levels,

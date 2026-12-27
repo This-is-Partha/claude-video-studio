@@ -2,5 +2,5 @@ name: "premium_video_studio"
 title: "Premium Video Studio"
 description: "Create premium cartoon lyric videos (2D or 3D TV-cartoon quality), explainer, horror story, and music visual videos in any language with cinematic motion, stable 60/120fps, smart storyboard direction, shipped Python render toolkit, and flexible voiceover audio."
 category: "Work and knowledge"
-version: "3.1.0"
+version: "4.0.0"
 include_in_prompt: true
