@@ -1,5 +1,12 @@
 # 🎬 Claude Video Studio
 
+![version](https://img.shields.io/badge/version-4.1.0-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+![claude](https://img.shields.io/badge/built%20for-Claude-orange)
+![stars](https://img.shields.io/github/stars/This-is-Partha/claude-video-studio?style=social)
+
+![Demo](docs/demo.gif)
+
 **Turn any song into a finished cartoon lyric video — rendered entirely in code by Claude.**
 
 Give Claude this package, your song, your lyrics, and a character photo.
@@ -47,7 +54,7 @@ tempo-matched movement (beat detection included).
 2. Open Claude and upload: the zip + your song + lyrics + character photo.
 3. Paste:
 
-   > Use the attached Claude Video Studio package exactly as written.
+   > Use the attached Premium Video Studio package exactly as written.
    > First, ask me the intake questions (style, character, motion,
    > format) and wait for my answers. Then build ONE finished cartoon
    > lyric video with my original song overlaid, real frame-by-frame
@@ -75,15 +82,6 @@ tempo-matched movement (beat detection included).
 3. One final stitched video, landscape + vertical (blurred fill, no crop).
 4. QA failure = fix and re-render, never deliver broken work.
 
-## 🔎 What people use this for
-
-An AI lyric video maker and cartoon animation skill for Claude:
-AI music video generator, animated song video, Bengali / Hindi /
-English lyric videos with subtitles, 2D and 3D cartoon characters,
-emotion-still lofi videos, silhouette folk-song videos, and
-beat-synced scene changes — a Claude skill / agent skill package
-with a tested Python + ffmpeg render toolkit.
-
 ---
 
-*Version 4.0.0 · Built for Claude · Made with ❤️ for folk songs and cartoons*
+*Version 4.1.0 · Built for Claude · Made with ❤️ for folk songs and cartoons*

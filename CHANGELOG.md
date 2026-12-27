@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.1.0 — 2026-12-27 (advanced polish, all ten)
+- Demo GIF in README, MIT LICENSE, badges, examples/ folder.
+- Lip-sync from audio amplitude, karaoke fill subtitles, auto
+  thumbnail picker, synthesized ambience/SFX mixed under the song,
+  character preset library (folk/city/elder/child).
+- Three more styles: neon/lofi, paper-cut, comic panel (9 total).
+- Every module test-run; demo GIF generated from the studio's own
+  animation demo.
+
 ## v4.0.0 — 2026-12-27 (making AND editing, one advanced studio)
 - Editing suite added: word-level transcription (faster-whisper when
   available, honest fallback), silence/filler cutting, kinetic word-pop
