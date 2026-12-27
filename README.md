@@ -5,7 +5,6 @@
 ![claude](https://img.shields.io/badge/built%20for-Claude-orange)
 ![stars](https://img.shields.io/github/stars/This-is-Partha/claude-video-studio?style=social)
 
-![Demo](docs/demo.gif)
 
 **Turn any song into a finished cartoon lyric video — rendered entirely in code by Claude.**
 
