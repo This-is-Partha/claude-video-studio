@@ -15,6 +15,9 @@ the owner says "you decide".
 | Emotion-still | One still character; blink, hair, breath, light/weather/particles move; subtitles carry lyrics | Sad, love, lofi, devotional — song is the star |
 | Silhouette | Black shadow figures on gradient sky (sunset/moon) | Folk, nostalgic, poetic |
 | Watercolor | Soft edges, paper texture, gentle color bleed | Dreamy, memory, childhood |
+| Neon / lofi | Dark background, glowing outlines, rain window, city night | Night, lofi, sad-modern |
+| Paper-cut | Layered paper shapes, soft drop shadows, flat depth | Children's songs, folk tales |
+| Comic panel | Halftone dots, panel borders, bold caption boxes | Fun, pop, story beats |
 
 ## Character per song
 
@@ -44,5 +47,7 @@ Measure tempo (code/beat_detect.py) and read lyric emotion:
 2. Folk/traditional -> Silhouette or Flat 2D, traditional outfit,
    beat-lively motion.
 3. Romantic story lyrics -> 3D clay, couple, slow-emotional motion.
-4. Fun/children/pop -> Flat 2D or Puppet, bright cast, lively motion.
+4. Fun/children/pop -> Flat 2D, Puppet, Paper-cut or Comic panel,
+   bright cast, lively motion.
+5. Night/lofi/modern sad -> Neon / lofi, rain window, slow motion.
 State the pick in one line, then build. Owner can override anytime.

@@ -1,6 +1,6 @@
 # 🎬 Claude Video Studio
 
-![version](https://img.shields.io/badge/version-4.2.0-blue)
+![version](https://img.shields.io/badge/version-4.2.1-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![claude](https://img.shields.io/badge/built%20for-Claude-orange)
 ![stars](https://img.shields.io/github/stars/This-is-Partha/claude-video-studio?style=social)
@@ -121,5 +121,5 @@ captions · Claude skill / agent skill · Python + ffmpeg video toolkit.
 
 ---
 
-*Version 4.2.0 · Built for Claude · MIT License · Made with ❤️ for folk
+*Version 4.2.1 · Built for Claude · MIT License · Made with ❤️ for folk
 songs, cartoons, and creators*

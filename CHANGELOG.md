@@ -1,5 +1,11 @@
 # Changelog
 
+## v4.2.1 — 2026-12-28 (patch: 9 styles everywhere)
+- Bug fix: neon/lofi, paper-cut and comic panel existed only in
+  README/CHANGELOG. Now in style-system profiles, intake options
+  (1-10), auto-pick guide, and SKILL.md description — Claude will
+  actually offer all 9 styles.
+
 ## v4.2.0 — 2026-12-27 (speed)
 - render_fast.py: frames pipe straight into ffmpeg (no PNG files),
   scenes render in parallel, draft 640x360 for review then one final

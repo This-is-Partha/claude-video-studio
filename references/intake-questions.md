@@ -17,7 +17,10 @@ options so he can answer with just numbers. Skip only what he already said.
       light, rain/stars behind; the song carries it)
    5. Silhouette (black shadow characters, colorful sky)
    6. Watercolor / painting-like
-   7. You decide from the song
+   7. Neon / lofi (dark, glowing, rain window)
+   8. Paper-cut (layered paper shapes)
+   9. Comic panel (halftone, panel borders)
+   10. You decide from the song
 2. **Character?**
    1. Use my photo/character (he supplies)
    2. Make a new character fitting this song
@@ -34,7 +37,7 @@ options so he can answer with just numbers. Skip only what he already said.
 ## Rules
 
 - Ask ONCE, all questions together, easy numbered options.
-- If he answers "you decide", analyze the song (tempo,
+- If he answers "tumi bujhe nao / you decide", analyze the song (tempo,
   emotion, lyrics) and pick via references/style-system.md — then tell
   him in one line what you picked and why, and proceed.
 - If he picks a style, obey it even if you would choose otherwise.

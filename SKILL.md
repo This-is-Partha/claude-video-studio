@@ -1,7 +1,7 @@
 ---
 name: premium-video-studio
-description: Creates premium cartoon lyric videos and other videos end-to-end in code (3D clay, flat 2D, puppet, emotion-still, silhouette, watercolor) in Bangla, Hindi, or English, with per-song style, character, and motion, original-song audio, script-matched subtitles, and QA gates. Use when the user uploads this package, gives a song/lyrics/character photo, types run/start, or asks for any video.
-version: 4.2.0
+description: Creates premium cartoon lyric videos and other videos end-to-end in code (3D clay, flat 2D, puppet, emotion-still, silhouette, watercolor, neon/lofi, paper-cut, comic panel) in Bangla, Hindi, or English, with per-song style, character, and motion, original-song audio, script-matched subtitles, and QA gates. Use when the user uploads this package, gives a song/lyrics/character photo, types run/start, or asks for any video.
+version: 4.2.1
 ---
 
 # Premium Video Studio
@@ -171,7 +171,7 @@ unclear, then jump to Step 5.
 - `recipes/` — end-to-end patterns; `tests/` — smoke tests
 - `references/claude-power.md` — current Claude models' power map + token discipline (read once per project)
 - `references/intake-questions.md` — ASK style/character/motion/format first, never assume
-- `references/style-system.md` — 6 style profiles, character & motion per song, auto-pick guide
+- `references/style-system.md` — 9 style profiles, character & motion per song, auto-pick guide
 - `references/claude-workflow.md` — Claude-only loop: self-review, checkpointing, QA gate
 - `references/puppet-system.md` — jointed character rig rules (code/puppet.py)
 - `code/puppet.py` — 2D puppet: walk/wave/hold/idle poses, fingers, expressions
