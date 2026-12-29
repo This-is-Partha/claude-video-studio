@@ -1,7 +1,7 @@
 """Smoke tests: python -m pytest tests/ or run directly."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "code"))
-import easing, particles, subtitles, character, edit, transcribe
+import easing, particles, subtitles, character, edit, transcribe, audio_prep
 
 def test_easing():
     assert easing.ease_out_cubic(0) == 0 and easing.ease_out_cubic(1) == 1
@@ -23,6 +23,13 @@ def test_fillers():
              {"word": "hello", "start": 0.5, "end": 0.9}]
     assert transcribe.filler_spans(words) == [(0.0, 0.4)]
 
+
+def test_audio_prep_probe_missing():
+    try:
+        audio_prep.probe("/nonexistent/file.mp3"); assert False
+    except audio_prep.AudioPrepError:
+        pass
+
 if __name__ == "__main__":
     test_easing(); test_particles_deterministic(); test_script_detect()
-    test_keep_segments(); test_fillers(); print("all tests pass")
+    test_keep_segments(); test_fillers(); test_audio_prep_probe_missing(); print("all tests pass")

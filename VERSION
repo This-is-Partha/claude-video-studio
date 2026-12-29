@@ -1,0 +1,5 @@
+version: 4.3.0
+released: 2026-12-29
+whats_new:
+  - Auto audio conversion: any format (m4a, xHE-AAC, wav, ogg, flac, opus, video audio) becomes MP3 automatically via code/audio_prep.py. Never ask the user for MP3.
+  - Self-update awareness: if this VERSION is newer than the package version seen earlier in the chat, re-read SKILL.md, forget the old rules, follow the new ones, and announce the update in one line.

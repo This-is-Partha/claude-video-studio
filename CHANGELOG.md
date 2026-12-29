@@ -1,5 +1,15 @@
 # Changelog
 
+## v4.3.0 — 2026-12-29 (minor: auto audio + self-update awareness)
+- code/audio_prep.py: accept ANY audio format (m4a, xHE-AAC, wav, ogg,
+  flac, opus, aac, audio inside video). Real codec detected with
+  ffprobe, converted to MP3 with two-pass loudness normalization
+  (-14 LUFS, peak-limited, never clips) and 44.1kHz stereo resample.
+  Claude never asks the owner for MP3 again.
+- VERSION stamp + self-update rule: an updated zip dropped into the
+  same chat is recognized by Claude itself; old rules are dropped,
+  new rules followed, update announced in one line.
+
 ## v4.2.1 — 2026-12-28 (patch: 9 styles everywhere)
 - Bug fix: neon/lofi, paper-cut and comic panel existed only in
   README/CHANGELOG. Now in style-system profiles, intake options

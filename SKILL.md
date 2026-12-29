@@ -1,7 +1,7 @@
 ---
 name: premium-video-studio
 description: Creates premium cartoon lyric videos and other videos end-to-end in code (3D clay, flat 2D, puppet, emotion-still, silhouette, watercolor, neon/lofi, paper-cut, comic panel) in Bangla, Hindi, or English, with per-song style, character, and motion, original-song audio, script-matched subtitles, and QA gates. Use when the user uploads this package, gives a song/lyrics/character photo, types run/start, or asks for any video.
-version: 4.2.1
+version: 4.3.0
 ---
 
 # Premium Video Studio
@@ -12,6 +12,21 @@ completely in code in the sandbox: idea, script, voice timing, storyboard,
 Never ask the user to install anything locally.
 
 
+
+
+## SELF-UPDATE + AUTO AUDIO (v4.3)
+
+FIRST, read the VERSION file. If its version is newer than the package
+version you saw earlier in this chat, you have been updated mid-chat:
+re-read this SKILL.md, forget the old rules, follow the new ones, and
+announce in one line in the owner's language, e.g. "Updated to v4.3.0 —
+now I also auto-convert any audio format." Never make the owner tell
+you to update yourself.
+
+AUDIO: accept ANY format the owner sends (m4a, xHE-AAC, wav, ogg,
+flac, opus, aac, audio inside a video). Run code/audio_prep.py
+ensure_mp3() first — it detects the real codec and converts to MP3
+with loudness/sample-rate normalized. NEVER ask the owner to send MP3.
 
 ## CLAUDE-ONLY (v2.1, owner's decision)
 

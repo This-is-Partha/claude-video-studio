@@ -1,6 +1,6 @@
 # 🎬 Claude Video Studio
 
-![version](https://img.shields.io/badge/version-4.2.1-blue)
+![version](https://img.shields.io/badge/version-4.3.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![claude](https://img.shields.io/badge/built%20for-Claude-orange)
 ![stars](https://img.shields.io/github/stars/This-is-Partha/claude-video-studio?style=social)
@@ -32,6 +32,10 @@ own language, landscape master + vertical posting version.
 - **Your song, your language** — original audio overlaid by the
   renderer; Bengali song → Bengali subtitles, Hindi → Devanagari,
   English → English. Karaoke fill subtitles included.
+- **Any audio format accepted** — m4a, xHE-AAC, wav, ogg, flac, opus,
+  even audio inside a video file. The studio detects the real format
+  and converts to MP3 automatically, loudness normalized. You never
+  have to convert anything yourself.
 - **Character presets + per-song design** — folk, city, elder, child
   presets, or a cast designed for your song's story.
 
@@ -69,7 +73,9 @@ render in parallel, draft first then one final pass — measured **2.9x
 faster** at identical quality. Self-review + QA gate on every delivery:
 Claude renders test frames, *looks* at them, fixes flaws, and must pass
 automated QA (freeze detection, duration, resolution, audio) before
-delivering. Checkpoint/resume if a long render is interrupted.
+delivering. Checkpoint/resume if a long render is interrupted. Drop an updated
+zip into the same chat and the studio recognizes the new version by
+itself — no need to tell it to update.
 
 ## 🚀 How to use
 
@@ -121,5 +127,5 @@ captions · Claude skill / agent skill · Python + ffmpeg video toolkit.
 
 ---
 
-*Version 4.2.1 · Built for Claude · MIT License · Made with ❤️ for folk
+*Version 4.3.0 · Built for Claude · MIT License · Made with ❤️ for folk
 songs, cartoons, and creators*
