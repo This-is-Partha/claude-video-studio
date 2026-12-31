@@ -1,11 +1,11 @@
-# Stable 60/120fps, Render Pipeline, QA Gates
+# Stable FPS (30 default, 60 on request), Render Pipeline, QA Gates
 
 ## FPS stability rules
 - **Fixed timestep:** simulation advances in exact 1/fps steps; render frame
   N is a pure function of N. No wall-clock delta in animation math.
-- **Frame budget:** 16.6ms at 60fps, 8.3ms at 120fps (preview). Budget:
-  draw calls <= 150, triangles <= 1.5M (60) / 800k (120), shadow map
-  2048 (60) / 1024 (120), post passes capped (AO+DOF+bloom+grade max).
+- **Frame budget (preview):** 33.3ms at 30fps, 16.6ms at 60fps. Budget:
+  draw calls <= 150, triangles <= 1.5M, shadow map 2048, post passes
+  capped (AO+DOF+bloom+grade max).
 - **Auto quality scaling (preview):** if frame time exceeds budget for
   30 consecutive frames, step down in order: pixelRatio, particle count,
   shadow size, DOF off, AO radius. Step back up when headroom returns.
@@ -19,7 +19,8 @@
 - Under 3 min: single pass. Over 3 min: render in ~2 min parts with
   identical seed/style, merge losslessly (concat demuxer).
 - Encode: H.264, CRF 16-18, preset slow, yuv420p, AAC 192k, faststart.
-  1080p default (1080x1920 or 1920x1080); 4K on request.
+  Default 720x1280 vertical / 1280x720 landscape at 30 fps;
+  1080p and/or 60 fps on request or for fast action.
 - Deliver: MP4 + thumbnail (best payoff frame, graded) + .srt subtitles
   from word timings + script file.
 

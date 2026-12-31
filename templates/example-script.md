@@ -1,6 +1,6 @@
-# Example Script (Explainer, Banglish, 45s vertical)
+# Example Script (Explainer, 45s vertical) — example lines in Banglish
 
-Mode: Explainer | Language: Banglish | Format: 9:16 | Length: 45s | FPS: 60
+Mode: Explainer | Language: Banglish (example) | Format: 9:16 | Length: 45s | FPS: 30
 Estimated words: ~150 | Runtime: ~45s
 
 ---

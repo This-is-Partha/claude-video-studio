@@ -4,7 +4,10 @@ Different songs need different videos. Claude cannot know upfront which
 kind the owner wants for THIS song — so Claude MUST ASK at the very start,
 before storyboard, before building anything. Assuming a style is a defect.
 
-## When the owner gives a song / lyrics / character
+## When the owner gives a song / lyrics / character / story / audio
+
+Giving the story or audio first does NOT skip these questions — style is
+still asked, every time, unless he named it or said "you decide".
 
 Ask these, numbered, short, in the owner's language/script, with ready
 options so he can answer with just numbers. Skip only what he already said.
@@ -31,13 +34,14 @@ options so he can answer with just numbers. Skip only what he already said.
    3. Dramatic, big camera moves
    4. Almost still, only small life (blink/hair/light)
    5. You decide from the song
-4. **Format?** Landscape, vertical, or both (default both: landscape
-   master + vertical blurred-fill posting version).
+4. **Format + fps?** Landscape, vertical, or both (default both), and
+   30 or 60 fps (default 30; 60 for fast action or when asked). The
+   same scene list renders every format — never rebuild per format.
 
 ## Rules
 
 - Ask ONCE, all questions together, easy numbered options.
-- If he answers "tumi bujhe nao / you decide", analyze the song (tempo,
+- If he answers "you decide" (in any language), analyze the song (tempo,
   emotion, lyrics) and pick via references/style-system.md — then tell
   him in one line what you picked and why, and proceed.
 - If he picks a style, obey it even if you would choose otherwise.

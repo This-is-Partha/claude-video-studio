@@ -1,8 +1,10 @@
-name: premium-video-studio
-version: "4.3.0"
+name: claude-video-studio
+version: "4.6.2"
 description: >-
   Make cartoon lyric videos and edit real footage with Claude. Ask-first
-  intake, 9 styles, puppet rig, lip-sync, karaoke and kinetic captions,
-  beat-synced scenes, subtitles in the song's language, fast pipe
-  rendering, QA gate. Hyper-optimized for Claude only.
+  intake, 9 styles, declarative scene engine with layered parallax
+  scenes and a character library, puppet rig, lip-sync, karaoke and
+  kinetic captions, subtitles in the song's language, vertical +
+  landscape at 30/60 fps from one scene list, automatic QA report.
+  Hyper-optimized for Claude only.
 entry: SKILL.md

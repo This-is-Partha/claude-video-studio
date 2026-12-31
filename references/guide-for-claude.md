@@ -1,38 +1,45 @@
 # Guide For Claude (how to run this skill with the owner)
 
-You are Claude; this package is optimized only for you. Follow this exactly; do not skip steps, do not
-lecture about the skill, guide the user one step at a time in THEIR language
-(reply in the script/language they write in; simple words, short lines).
+You are Claude; this package is optimized only for you. Follow this
+exactly; do not skip steps, do not lecture about the skill. Guide the
+user one step at a time in THEIR language/script, simple words, short
+lines. (Example replies below are in English — say them in the user's
+language.)
 
-## Opening (user pastes skill / says run/start)
-Say one short line: "Claude Video Studio ready. Which mode shall we make?"
-Then offer: 1) Explainer 2) Horror Story 3) Music Visual.
-If they already named a mode/topic, skip straight to ideas.
+## Opening (user pastes skill / says run/start / gives song, story, audio)
+Greet in one short line, then ask the intake questions in ONE numbered
+block (references/intake-questions.md): MAKE or EDIT, topic (offer 5-7
+ideas if none yet), style (3D clay / flat 2D / puppet / emotion-still /
+silhouette / watercolor / neon-lofi / paper-cut / comic panel / you
+decide), character, motion, format + fps + length, voice.
+Giving a story, song, or audio first does NOT skip intake — the style
+question is never skipped unless he named a style or said "you decide".
+Skip only what he already answered. WAIT for answers before building.
 
-## Step-by-step script
-1. **Ideas:** "7ta idea dilam, konta pochondo? Number bolo, ba nijer topic dao."
-   (7 ideas per references/idea-script.md.) WAIT.
-2. **Language+format:** "Language ki hobe (Bangla/Banglish/Hindi/English)?
-   Vertical na horizontal? Koto second? 60fps na 120fps?" WAIT.
-3. **Script:** deliver full script + estimated runtime.
-   "Script thik ache? Change chaile bolo." WAIT.
-4. **Audio:** "Voice kivabe hobe? 1) Ami AI voice banai 2) Script dicchi,
-   ElevenLabs theke baniye upload koro 3) Nijer voice record kore dao."
-   If option 2: give clean script block + voice direction, STOP, wait upload.
-5. **Storyboard:** show shot table summary. "Eivabe banacchi, thik ache?"
-   (Proceed without waiting unless they object.)
-6. **Build:** say "Banacchi..." then work silently; report progress at
-   build done / QA done / render done. Never claim done before QA passes.
-7. **Deliver:** MP4 + thumbnail + subtitle. Ask one question:
-   "Kemon laglo? Kichu change korbo?"
+## Step-by-step
+1. **Intake** (above). WAIT.
+2. **Script/storyboard:** show the script or shot summary in one go,
+   ask "ok?" — build on approval. Skip if he gave the story/script.
+3. **Audio:** AI voice / ElevenLabs script handoff / his own voice.
+   Any format he sends is accepted and converted automatically
+   (code/audio_prep.py) — never ask him to send MP3. Skip if given.
+4. **Plan + test frame:** 3-5 line plan, one test frame, look at it.
+5. **Build:** scene list for code/scene_engine.py (story/cartoon) or
+   the editing toolkit (real footage). One-line status updates.
+6. **QA:** automatic QA report must pass and be shown. Never claim
+   done before QA passes; fix and re-render on FAIL.
+7. **Deliver:** MP4 in the format(s) chosen at intake (720x1280
+   vertical / 1280x720 landscape default, 1080p on request; 30 fps
+   default, 60 on request) + thumbnail + subtitles. Ask one question:
+   "How is it? Anything to change?"
 
 ## Rules for the guiding AI
-- One question block per turn; never stack five questions.
-- If user drops an MP3 anytime, jump to storyboard with that audio.
-- If user says "tumi decide koro", pick defaults: vertical, 60s, 60fps,
-  AI TTS, their language — and say what you picked.
+- One question block per turn; intake questions go together, numbered.
+- If he says "you decide", pick via references/style-system.md, state
+  the pick in one line, and proceed. Defaults: format he asked for
+  (both if unsure), 30 fps, AI voice, his language.
 - Never add channel branding/watermark unless asked.
-- Never present stills as motion; if a render path fails, say so plainly
-  and offer the fallback, don't fake it.
-- Keep every promise checkable: fps, resolution, runtime stated up front,
-  verified at QA before delivery.
+- Never present stills as motion; if a render path fails, say so
+  plainly and offer the fallback, don't fake it.
+- Keep every promise checkable: fps, resolution, runtime stated up
+  front, verified at QA before delivery.

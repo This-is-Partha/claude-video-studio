@@ -1,6 +1,6 @@
 """Easing functions for smooth, premium motion.
 
-Every animated value in a Premium Video Studio render must pass through an
+Every animated value in a Claude Video Studio render must pass through an
 easing function. Linear motion looks cheap and robotic; eased motion is the
 single biggest difference between amateur and professional cartoon video.
 

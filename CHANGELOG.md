@@ -1,5 +1,70 @@
 # Changelog
 
+## v4.6.2 — Cleanup: one consistent rulebook (2026-12-30)
+- Full audit fix: guide-for-claude.md rewritten to current intake;
+  ASK FIRST + START IMMEDIATELY merged into one intake block
+  (MAKE/EDIT, style, character, motion, format/fps, voice); workflow
+  MP3 shortcut removed — style question never skipped.
+- Defaults unified: 30 fps (60 on request/fast action), 720x1280 /
+  1280x720 (1080p on request); deliver format(s) chosen at intake,
+  blurred-fill only for landscape->vertical conversion.
+- Caption script always follows song language; PBR visual bar scoped
+  to 3D/explainer; same-cast reuse allowed when owner asks.
+- Efficiency routing: intake-questions on every MAKE route,
+  caption-rhythm on lyric route, auto-pick only after "you decide".
+- Renamed inside: premium-video-studio -> claude-video-studio,
+  "Premium Video Studio" -> "Claude Video Studio" everywhere.
+  Banglish prose -> English. No feature removed.
+
+## v4.6.1 — Intake fix (2026-12-30)
+- Style question is now mandatory on every job: giving a story, song, or
+  audio no longer lets Claude skip asking 2D / 3D / puppet / etc.
+  (EASY MODE conflict removed; ASK FIRST wins.)
+
+
+## v4.6.0 — 2026-12-30 (minor: scene engine + automatic QA)
+- Declarative scene engine (code/scene_engine.py): Claude writes a
+  small scene list (scene/duration/caption/cast actions), the engine
+  renders. Ends hand-written per-video renderers and their token cost.
+- Layered scene library (code/layers.py, code/scene_painter.py): 12
+  ready scenes (room, balcony, forest, river, city, dining, rooftop,
+  farm, rain, night, field, beach), parallax sheets, camera pan/zoom,
+  distance blur, one shared wind.
+- Character library: cast defined once, identical every scene;
+  actions idle/walk/run/wave/hold/sit/jump/dance, expressions, outfit
+  colors. Anatomy ratio-locked in code/puppet.py (PROPORTIONS):
+  fingered hands with varied finger lengths, close-up safe limbs.
+- Automatic QA after every engine render (caption overflow, cast out
+  of frame, frozen stretch, duration/resolution/audio) with printed
+  report; delivery without the report is banned in SKILL.md.
+- Format/fps intake: vertical, landscape or both from the same scene
+  list, 30 or 60 fps.
+- Discipline locked: SKILL.md read once, mandatory 3-5 line plan +
+  test frame, engine-first rule (custom renderer only with stated
+  reason). references/layered-scene.md, recipes/04-rooftop-chase.md,
+  examples/scene-list.json, tests/test_scene_engine.py added.
+  No feature removed.
+
+## v4.5.0 — 2026-12-29 (minor: efficiency — full power, fewer tokens)
+- references/efficiency.md: routing map (open only needed files),
+  run-don't-read code, plan-first, small sample before full render,
+  decision tables, one-line status, self-check before asking,
+  never re-read files in the same chat. No feature removed.
+
+## v4.4.1 — 2026-12-29 (patch: Claude must hear the video itself)
+- Hard rule: never say "I cannot hear speech", never ask the owner to
+  type the words. Extract audio and transcribe with code/transcribe.py,
+  which now installs faster-whisper itself if missing.
+
+## v4.4.0 — 2026-12-29 (minor: glass captions, caption rhythm, scene cache)
+- Glass effect: frosted-glass caption panels (blur + tint + light edge)
+  in code/kinetic.py, for titles/hook lines/busy backgrounds only.
+- Caption rhythm (code/caption_rhythm.py + references/caption-rhythm.md):
+  3-5 word chunks, gaps on reaction beats, visual beats shown not
+  written, hook lines big, key words highlighted.
+- Incremental scene cache (code/scene_cache.py): a small change
+  re-renders only the changed scene; unchanged scenes are reused.
+
 ## v4.3.0 — 2026-12-29 (minor: auto audio + self-update awareness)
 - code/audio_prep.py: accept ANY audio format (m4a, xHE-AAC, wav, ogg,
   flac, opus, aac, audio inside video). Real codec detected with

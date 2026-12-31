@@ -1,6 +1,6 @@
 # 🎬 Claude Video Studio
 
-![version](https://img.shields.io/badge/version-4.3.0-blue)
+![version](https://img.shields.io/badge/version-4.6.2-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![claude](https://img.shields.io/badge/built%20for-Claude-orange)
 ![stars](https://img.shields.io/github/stars/This-is-Partha/claude-video-studio?style=social)
@@ -12,7 +12,7 @@ Give Claude this package and say what you want. Claude asks first —
 **MAKE** a cartoon lyric video from your song, or **EDIT** a real clip —
 then builds **one finished video**: real frame-by-frame animation or a
 clean professional edit, your original audio, subtitles in the song's
-own language, landscape master + vertical posting version.
+own language, in the format(s) you choose at intake.
 
 > Optimized **only for Claude** (Opus / Sonnet). Chip rule: smaller,
 > denser, more powerful — lean instructions, detail on demand, token
@@ -22,8 +22,10 @@ own language, landscape master + vertical posting version.
 
 ## 🎨 For makers — cartoon lyric videos
 
-- **Ask first, never assume** — every song needs its own kind of video,
-  so Claude asks style / character / motion / format before building.
+- **Ask first, never assume** — every song and story needs its own kind
+  of video, so Claude always asks style (2D / 3D / puppet / …) /
+  character / motion / format before building — even when you give the
+  story or audio first.
 - **Real animation, no slideshow** — characters walk, blink, wave, and
   emote, with fingered hands and lip-sync to the song. Still-image
   slow-zoom is a failure, not a style.
@@ -38,6 +40,23 @@ own language, landscape master + vertical posting version.
   have to convert anything yourself.
 - **Character presets + per-song design** — folk, city, elder, child
   presets, or a cast designed for your song's story.
+- **Scene engine: a scene list in, a video out (v4.6)** — Claude writes
+  a small declarative scene list (scene, duration, caption, cast
+  actions) instead of a whole renderer, so far fewer tokens burn.
+  12 ready layered scenes (room, balcony, forest, river, city, dining,
+  rooftop, farm, rain, night, field, beach) with parallax depth,
+  distance blur, camera pan/zoom, and a character library that keeps
+  the same cast identical in every scene. Fingered hands and
+  ratio-locked anatomy at every scale — close-ups never grow giant
+  legs. The same list renders vertical + landscape, 30 or 60 fps.
+- **Automatic QA on every render (v4.6)** — caption overflow, cast out
+  of frame, frozen stretches, duration/resolution/audio are checked
+  and reported before delivery; a failing render is fixed, never
+  shipped. Plan-first + test-frame discipline is locked in.
+- **One consistent rulebook (v4.6.2)** — intake, fps/format defaults
+  (30 fps, 720x1280/1280x720; 60 fps/1080p on request), caption-script
+  and delivery rules unified across every file; no contradictory
+  shortcuts left.
 
 ### Nine styles, one per song
 
@@ -63,6 +82,14 @@ own language, landscape master + vertical posting version.
   soft pastel, mono.
 - **Speed ramps & punch-in zooms** — emphasis where it matters.
 - **Background cutout** — subject lifted out, text behind the head.
+- **Token-efficient by design** — a routing map so Claude opens only
+  the files the job needs, runs code instead of reading it, plans
+  first, samples small, decides from tables and talks in one-liners.
+  Full power, far fewer tokens burned, limits last much longer.
+- **Glass captions + caption rhythm** — frosted-glass panels for
+  titles and hook lines (used with judgment, not every line); captions
+  in 3-5 word beats with gaps, visual beats shown as pictures, key
+  words highlighted. Thousands of words never become a wall of text.
 - **Auto thumbnail + sound design** — best frame picked and titled;
   rain/wind/whoosh ambience mixed under your audio.
 
@@ -73,7 +100,8 @@ render in parallel, draft first then one final pass — measured **2.9x
 faster** at identical quality. Self-review + QA gate on every delivery:
 Claude renders test frames, *looks* at them, fixes flaws, and must pass
 automated QA (freeze detection, duration, resolution, audio) before
-delivering. Checkpoint/resume if a long render is interrupted. Drop an updated
+delivering. Checkpoint/resume if a long render is interrupted, and an incremental
+scene cache so a small change re-renders only the changed scene. Drop an updated
 zip into the same chat and the studio recognizes the new version by
 itself — no need to tell it to update.
 
@@ -104,15 +132,17 @@ captions · Claude skill / agent skill · Python + ffmpeg video toolkit.
 ## 🧰 Inside
 
 - `SKILL.md` — the map: locked rules + routing (progressive disclosure)
-- `references/` — intake questions, style system, Claude power map,
-  workflow, puppet system, video editing, character quality bar, render QA
-- `code/` — tested Python toolkit: easing, particles, 3-script
-  subtitles, beat detection, puppet rig, lip-sync, karaoke, kinetic
-  captions, transcription, silence/filler cutting, color grades,
-  cutout, thumbnail, sound design, fast pipe rendering, QA checker,
-  checkpoint/resume
-- `recipes/` — lyric video, talking-head edit, emotion-still
-- `examples/` — sample prompts & storyboard
+- `references/` — intake questions, style system, efficiency routing,
+  layered-scene guide, caption rhythm, Claude power map, workflow,
+  puppet system, video editing, character quality bar, render QA,
+  guide for Claude, audio, motion/camera, scene kit, idea/script
+- `code/` — tested Python toolkit: scene engine + layered scene
+  painter, easing, particles, 3-script subtitles, beat detection,
+  puppet rig, lip-sync, karaoke, kinetic captions, transcription,
+  silence/filler cutting, color grades, cutout, thumbnail, sound
+  design, fast pipe rendering, QA checker, checkpoint/resume
+- `recipes/` — lyric video, talking-head edit, emotion-still, rooftop chase
+- `examples/` — sample prompts, storyboard & a copy-ready scene list
 - `tests/` — smoke tests
 - `assets/fonts/` — subtitle fonts for Bengali, Hindi, English
 - `templates/` — storyboard & script templates
@@ -121,11 +151,12 @@ captions · Claude skill / agent skill · Python + ffmpeg video toolkit.
 
 1. Owner supplies character, song, lyrics — renderer creates all scenery.
 2. Original audio overlaid by the renderer; never generated audio.
-3. One final stitched video, landscape + vertical (blurred fill, no crop).
+3. One final stitched video in the format(s) chosen at intake
+   (blurred fill only when converting landscape to vertical, no crop).
 4. Editing never changes what the person said.
 5. QA failure = fix and re-render, never deliver broken work.
 
 ---
 
-*Version 4.3.0 · Built for Claude · MIT License · Made with ❤️ for folk
+*Version 4.6.2 · Built for Claude · MIT License · Made with ❤️ for folk
 songs, cartoons, and creators*

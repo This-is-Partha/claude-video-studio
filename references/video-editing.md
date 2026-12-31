@@ -18,7 +18,8 @@ lyric video) or **EDIT** (cut/grade/caption real footage)? Then route.
 6. **Cutout** — `code/cutout.py` removes backgrounds so text/elements
    can sit behind the head; rembg when available, flood-fill fallback.
 7. **QA gate** — same as making: qa_check + contact-sheet self-review
-   before delivery. Landscape + vertical blurred-fill versions.
+   before delivery. Deliver the format(s) chosen at intake; blurred-fill only when
+   converting a landscape master to vertical.
 
 ## Rules
 - Cut on word boundaries, never mid-word. Keep 80ms breathing pad.

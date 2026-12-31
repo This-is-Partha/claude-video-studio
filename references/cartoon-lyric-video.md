@@ -32,8 +32,9 @@ Never ask the owner to supply scenery.
 - **Character fidelity:** the owner's character stays recognisably the same
   person in every scene; a supplied girl/boy character is never replaced
   with an AI-generated stranger.
-- **Deliver both versions:** landscape master + vertical 720x1280 posting
-  version with blurred-background fill (never centre crop).
+- **Deliver the format(s) chosen at intake** (vertical, landscape, or
+  both). Blurred-background fill only when converting a landscape
+  master to vertical — never centre crop.
 
 ## Scene recipe (per lyric line)
 1. Background that matches the line's mood (sunset riverbank, night sky,

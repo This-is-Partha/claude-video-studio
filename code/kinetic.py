@@ -50,3 +50,41 @@ def render_kinetic_line(words, t, width=1280, size=54,
                stroke_width=3, stroke_fill=(0, 0, 0))
         x += ww + space
     return img
+
+
+def glass_panel(frame, box, radius=28, blur=18, tint=(255, 255, 255, 46),
+                edge=(255, 255, 255, 120)):
+    """Frosted-glass panel over `box` (x0,y0,x1,y1) on an RGB/RGBA frame.
+
+    Blurs what is behind the panel, adds a translucent white tint and a
+    light edge — the premium glass look. Use with judgment: titles, hook
+    lines and captions over busy backgrounds, not on every line.
+    """
+    from PIL import ImageFilter
+    img = frame.convert("RGBA")
+    x0, y0, x1, y1 = [int(v) for v in box]
+    region = img.crop((x0, y0, x1, y1)).filter(ImageFilter.GaussianBlur(blur))
+    mask = Image.new("L", (x1 - x0, y1 - y0), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, x1 - x0 - 1, y1 - y0 - 1], radius=radius, fill=255)
+    img.paste(region, (x0, y0), mask)
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(overlay)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=radius, fill=tint,
+                        outline=edge, width=2)
+    return Image.alpha_composite(img, overlay)
+
+
+def render_glass_caption(words, t, frame, y=None, width=1280):
+    """Kinetic caption inside a glass panel, composited on `frame`."""
+    line = render_kinetic_line(words, t, width=width)
+    fw, fh = frame.size
+    y = y if y is not None else fh - line.height - 60
+    pad_x, pad_y = 40, 14
+    bbox = line.getbbox() or (0, 0, width, line.height)
+    text_w = min(bbox[2] - bbox[0] + 2 * pad_x, fw - 40)
+    x0 = (fw - text_w) // 2
+    box = (x0, y - pad_y, fw - x0, y + line.height + pad_y)
+    out = glass_panel(frame, box)
+    out.alpha_composite(line, ((fw - width) // 2, y))
+    return out

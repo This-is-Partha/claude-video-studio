@@ -3,6 +3,12 @@
 Angles in degrees, 0 = pointing down for limbs, positive = forward swing
 (toward facing direction). Draw order: far limbs, torso, head, near limbs.
 Hands always have fingers. Walk cycle has knee bend, counter-swing, bob.
+
+ANATOMY (v4.6, locked ratios of total height H — same at every scale,
+so close-ups can never grow giant legs):
+    head diameter 0.22H | torso 0.34H | legs 0.42H (thigh=shin=0.21H)
+    upper arm 0.17H | forearm 0.15H | hand 0.09H with 4 fingers + thumb
+    limb width 0.045H, capped so close-up limbs stay slender.
 """
 import math
 from PIL import Image, ImageDraw
@@ -11,6 +17,10 @@ try:
     from character import blink_amount
 except ImportError:  # when imported as a package module
     from .character import blink_amount
+
+
+PROPORTIONS = dict(head=0.22, torso=0.34, leg=0.42, thigh=0.21, shin=0.21,
+                   upper_arm=0.17, forearm=0.15, hand=0.09, limb_w=0.045)
 
 
 def _pt(x, y, length, angle_deg, facing=1):
@@ -49,6 +59,24 @@ class Character:
                     bob=abs(c) * 0.02)
 
     @staticmethod
+    def run_pose(phase):
+        """phase 0..1 per cycle. Bigger swing, forward lean, real flight bob."""
+        pose = Character.walk_pose(phase)
+        s = math.sin(phase * 2 * math.pi)
+        pose.update(torso_lean=14, arm_l=-48 * s, arm_r=48 * s,
+                    leg_l=52 * s, leg_r=-52 * s,
+                    knee_l=70 * max(0.0, -s), knee_r=70 * max(0.0, s),
+                    bob=abs(math.cos(phase * 2 * math.pi)) * 0.045)
+        return pose
+
+    @staticmethod
+    def sit_pose(t=0.0):
+        sway = 1.5 * math.sin(t * 1.2)
+        return dict(hip_tilt=0, torso_lean=4 + sway * 0.3,
+                    arm_l=22 + sway, elbow_l=38, arm_r=22 - sway, elbow_r=38,
+                    leg_l=82, knee_l=84, leg_r=78, knee_r=88, bob=0.0)
+
+    @staticmethod
     def wave_pose(t=0.0):
         return dict(hip_tilt=0, torso_lean=2,
                     arm_l=8, elbow_l=12,
@@ -79,35 +107,43 @@ class Character:
         return ex, ey
 
     def _hand(self, d, x, y, angle, width, facing):
+        """Palm + four fingers (varied length, slight curl) + thumb.
+        Hand length is PROPORTIONS['hand'] of height at every scale."""
         r = width * 0.62
-        d.ellipse([x - r, y - r, x + r, y + r], fill=self.skin)
-        for i, spread in enumerate((-24, -8, 8, 24)):  # four fingers
-            fx, fy = _pt(x, y, r * 1.7, angle + spread, facing)
-            d.line([x, y, fx, fy], fill=self.skin, width=max(2, width // 3))
-        tx, ty = _pt(x, y, r * 1.3, angle + 55 * facing, facing)  # thumb
-        d.line([x, y, tx, ty], fill=self.skin, width=max(2, width // 3))
+        d.ellipse([x - r, y - r * 0.9, x + r, y + r * 0.9], fill=self.skin)
+        finger_w = max(2, int(width * 0.34))
+        for spread, ln in ((-26, 0.82), (-9, 1.0), (8, 0.94), (24, 0.72)):
+            mx, my = _pt(x, y, r * 1.15 * ln, angle + spread, facing)
+            fx, fy = _pt(mx, my, r * 0.85 * ln, angle + spread * 0.55, facing)
+            d.line([x, y, mx, my], fill=self.skin, width=finger_w)
+            d.line([mx, my, fx, fy], fill=self.skin,
+                   width=max(2, finger_w - 1))
+            d.ellipse([fx - finger_w / 2, fy - finger_w / 2,
+                       fx + finger_w / 2, fy + finger_w / 2], fill=self.skin)
+        tx, ty = _pt(x, y, r * 1.25, angle + 58 * facing, facing)  # thumb
+        d.line([x, y, tx, ty], fill=self.skin, width=finger_w)
 
     def draw(self, img, cx, ground_y, height, pose, facing=1,
              expression="smile", t=0.0):
         d = ImageDraw.Draw(img)
         H = height
         head_r = H * self.head_ratio / 2
-        leg = H * 0.42
-        torso = H * 0.34
+        leg = H * PROPORTIONS["leg"]
+        torso = H * PROPORTIONS["torso"]
         bob = pose.get("bob", 0.0) * H
         hip_y = ground_y - leg + bob
         lean = math.radians(pose.get("torso_lean", 0))
         neck_x = cx + facing * math.sin(lean) * torso
         neck_y = hip_y - math.cos(lean) * torso
-        limb_w = max(3, int(H * 0.045))
+        limb_w = max(3, int(H * PROPORTIONS["limb_w"]))  # ratio-locked: close-up safe
         tw = H * 0.11
         far = tuple(int(c * 0.82) for c in self.pants)
         far_shirt = tuple(int(c * 0.85) for c in self.shirt)
         # far leg + far arm (behind torso)
         self._limb(d, cx, hip_y, leg / 2, leg / 2, pose["leg_l"],
                    pose["knee_l"], far, limb_w, facing, foot=True)
-        self._limb(d, neck_x - tw * 0.85, neck_y + H * 0.03, H * 0.17,
-                   H * 0.15, pose["arm_l"], pose["elbow_l"], far_shirt,
+        self._limb(d, neck_x - tw * 0.85, neck_y + H * 0.03, H * PROPORTIONS["upper_arm"],
+                   H * PROPORTIONS["forearm"], pose["arm_l"], pose["elbow_l"], far_shirt,
                    limb_w, facing, hand=True)
         # torso
         d.polygon([(cx - tw, hip_y), (cx + tw, hip_y),
@@ -116,8 +152,8 @@ class Character:
         # near leg + near arm
         self._limb(d, cx, hip_y, leg / 2, leg / 2, pose["leg_r"],
                    pose["knee_r"], self.pants, limb_w, facing, foot=True)
-        self._limb(d, neck_x + tw * 0.85, neck_y + H * 0.03, H * 0.17,
-                   H * 0.15, pose["arm_r"], pose["elbow_r"], self.shirt,
+        self._limb(d, neck_x + tw * 0.85, neck_y + H * 0.03, H * PROPORTIONS["upper_arm"],
+                   H * PROPORTIONS["forearm"], pose["arm_r"], pose["elbow_r"], self.shirt,
                    limb_w, facing, hand=True)
         # head
         hx, hy = neck_x, neck_y - head_r * 0.92

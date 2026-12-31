@@ -1,5 +1,16 @@
-version: 4.3.0
-released: 2026-12-29
+version: 4.6.2
+released: 2026-12-30
 whats_new:
-  - Auto audio conversion: any format (m4a, xHE-AAC, wav, ogg, flac, opus, video audio) becomes MP3 automatically via code/audio_prep.py. Never ask the user for MP3.
+  - v4.6.2 cleanup: one consistent intake/workflow everywhere, old contradictory rules removed, renamed Claude Video Studio inside too.
+  - v4.6.1 intake fix: style question mandatory on every job, even when story/song/audio is given first.
+  - Scene engine: write a small scene list, get a video (code/scene_engine.py). No more hand-written renderers burning tokens.
+  - Layered scenes: 12 ready backgrounds with parallax, camera pan/zoom, distance blur (code/layers.py, code/scene_painter.py).
+  - Character library: same cast identical in every scene; fingered hands, ratio-locked anatomy, close-up safe.
+  - Automatic QA after every render with a printed report; never deliver without it.
+  - Format/fps choice: vertical, landscape or both from one scene list, 30 or 60 fps.
+  - Discipline locked: read SKILL.md once, 3-5 line plan, test frame before full render.
+  - Efficiency: routing map, run-don't-read, plan-first, decision tables, one-line status (references/efficiency.md). Full power, fewer tokens.
+  - Claude hears the video itself: auto-transcription, never asks the owner to type words (code/transcribe.py installs faster-whisper if needed).
+  - Glass captions + caption rhythm + incremental scene cache (code/kinetic.py, code/caption_rhythm.py, code/scene_cache.py).
+  - Auto audio conversion: any format becomes MP3 automatically (code/audio_prep.py). Never ask the user for MP3.
   - Self-update awareness: if this VERSION is newer than the package version seen earlier in the chat, re-read SKILL.md, forget the old rules, follow the new ones, and announce the update in one line.

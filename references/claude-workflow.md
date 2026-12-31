@@ -21,7 +21,8 @@ workflow for other AIs. No image-slideshow fallback exists. Ever.
    pipe frames to ffmpeg. Everything moves; transitions slow and smooth.
 6. **QA gate** — run `code/qa_check.py`. Any failure = fix and re-render.
    Then extract a contact sheet of the FINAL video and look again.
-7. **Deliver** — landscape master + vertical blurred-fill version, one
+7. **Deliver** — the format(s) chosen at intake (blurred-fill only
+   when converting a landscape master to vertical), one
    stitched file each, original song muxed in. Report what was checked.
 
 ## Checkpointing (long renders)

@@ -1,4 +1,4 @@
-# Example Storyboard (matches example-script.md)
+# Example Storyboard (matches example-script.md; spoken lines are examples)
 
 | Time | Spoken line | Scene | Camera | Action beat | SFX |
 |---|---|---|---|---|---|
